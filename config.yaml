@@ -1,0 +1,38 @@
+embedding:
+  model_name: "all-MiniLM-L6-v2"
+  device: "cpu"  # or "cuda"
+  normalize: true
+
+sparse:
+  k1: 1.5
+  b: 0.75
+
+hybrid:
+  rrf_k: 60  # RRF constant
+  dense_weight: 0.5
+  sparse_weight: 0.5
+
+retrieval:
+  top_k: 20
+  rerank_top_k: 5
+
+reranking:
+  model_name: "cross-encoder/ms-marco-MiniLM-L-6-v2"
+  device: "cpu"
+
+chunking:
+  chunk_size: 512
+  chunk_overlap: 64
+  separator: "\n\n"
+
+generation:
+  provider: "openai"  # "openai", "anthropic", or "ollama"
+  model: "gpt-4o-mini"
+  temperature: 0.3
+  max_tokens: 1024
+  ollama_base_url: "http://localhost:11434"
+
+evaluation:
+  metrics:
+    retrieval: ["mrr", "recall@k", "precision@k", "ndcg@k", "map"]
+    generation: ["faithfulness", "answer_relevance", "context_relevance"]
